@@ -3,15 +3,15 @@ import qrcode from 'qrcode-generator';
 import { Top, useT } from './common.jsx';
 import { Download, Smartphone } from 'lucide-react';
 
-function endpoint() {
-  const u = new URL('/', location.origin);
+function endpoint(invite = false) {
+  const u = new URL(invite ? '/' : '/orbit', location.origin);
   if (u.protocol === 'http:' && ['127.0.0.1', '[::1]'].includes(u.hostname)) u.hostname = 'localhost';
   return u;
 }
 export function InviteQR({ code }) {
   const t = useT();
   const { size, path } = useMemo(() => {
-    const u = endpoint();
+    const u = endpoint(!!code);
     if (code) {
       u.searchParams.set('mode', 'device');
       u.hash = 'pair=' + code;
@@ -76,9 +76,9 @@ export function QRPage() {
           <h1>{t('扫码打开训练端', 'Scan to start training')}</h1>
           <p>{t('点「连接蓝牙」即可观看模拟训练。', 'Tap Connect BLE to start simulated training.')}</p>
           <InviteQR />
-          <a className="entryUrl" href="/">{endpoint().href}</a>
+          <a className="entryUrl" href="/orbit">{endpoint().href}</a>
           <div className="entryActions">
-            <a className="primary" href="/"><Smartphone />{t('打开训练端', 'Open app')}</a>
+            <a className="primary" href="/orbit"><Smartphone />{t('打开训练端', 'Open app')}</a>
             <button data-test="save-qr" className="outline" onClick={save}>
               <Download />{t('下载二维码', 'Save QR')}
             </button>

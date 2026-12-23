@@ -1,3 +1,4 @@
+import { startSample } from './utils.mjs';
 import { setup, click, layout, wait, sel, text, QA } from './utils.mjs';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
@@ -119,11 +120,11 @@ try {
     'PASS streaming fault injection, no false success on malformed bytes, invalid IMU or demo bit, no sensor count without switch, stale auto-pause, BLE device identity on resume, duplicates, loss, 544 frames across 3 blocks, both roles agree',
   );
   await click(p, 'train');
-  await click(p, 'demo');
+  await startSample(p);
   await wait(p, 'pause');
   const other = await p.context().newPage();
   await other.goto(a.backend.origin + "/?mode=device");
-  await click(other, 'demo');
+  await startSample(other);
   await other.getByText(/另一个窗口/).waitFor();
   await other.close();
   await p.waitForTimeout(300);

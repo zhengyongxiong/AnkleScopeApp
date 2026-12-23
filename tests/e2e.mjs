@@ -1,3 +1,4 @@
+import { startSample } from './utils.mjs';
 import { setup, click, layout, wait, sel, text, QA } from './utils.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -34,8 +35,8 @@ async function appCheck(p) {
   );
   for (const file of [
     '/index.html',
-    '/app.js',
-    '/app.css',
+    '/orbit.js',
+    '/orbit.css',
     '/heel.bin',
     '/icon192.png',
     '/maskable.png',
@@ -48,7 +49,7 @@ try {
     d = await make(1350, 960, true);
   await appCheck(p);
   await login(d);
-  await click(p, 'demo');
+  await startSample(p);
   await p.waitForTimeout(680);
   await click(p, 'finish');
   await wait(p, 'raw');
@@ -57,7 +58,7 @@ try {
   const pin = await code(d, 'Team 07');
   await link(p, pin);
   await p.locator(sel('sync-state')).getByText('已绑定').waitFor();
-  await click(p, 'demo');
+  await startSample(p);
   await p.waitForTimeout(1700);
   await d.locator('.availability.live').waitFor();
   assert.match(await d.locator('.personData').innerText(), /模拟记录/);
@@ -103,10 +104,10 @@ try {
   await click(p, 'train');
   await p.context().setOffline(true);
   await p.reload();
-  await wait(p, 'demo');
+  await wait(p, 'connect');
   await hasText(p, 'Offline');
   assert.equal(await p.locator('html').getAttribute('lang'), 'en');
-  await click(p, 'demo');
+  await startSample(p);
   await p.waitForTimeout(3720);
   await click(p, 'finish');
   await hasText(p, 'Pending');
@@ -126,7 +127,7 @@ try {
   await waitCount(d, 2);
   await click(p, 'train');
   await click(p, 'lang');
-  await click(p, 'demo');
+  await startSample(p);
   await p.waitForTimeout(2600);
   await p.reload();
   await click(p, 'history');
@@ -142,7 +143,7 @@ try {
   );
   await click(d, 'lang');
   await click(p, 'train');
-  await click(p, 'demo');
+  await startSample(p);
   await p.waitForTimeout(11300);
   await snap(p, 'demo-zh');
   await snap(d, 'console-zh');
@@ -170,7 +171,7 @@ try {
   await click(p, 'retry');
   await wait(p, 'pair');
   await click(p, 'train');
-  await click(p, 'demo');
+  await startSample(p);
   await p.waitForTimeout(700);
   await click(p, 'finish');
   await hasText(p, '仅本机');

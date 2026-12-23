@@ -15,7 +15,7 @@ folders = {
     'firmware': ['main.py', 'r4.py'],
     'shared': ['telemetry.mjs'],
     'server': ['auth.mjs', 'identity.mjs', 'store.mjs', 'start.mjs', 'http.mjs', 'workspace.mjs', 'worker.mjs'],
-    'dist': ['app.js', 'app.css', 'sw.js'],
+    'dist': ['orbit.js', 'orbit.css', 'sw.js'],
     'public': ['heel.webp', 'wearable.webp', 'heel.bin', 'app.webmanifest', 'icon192.png',
                'icon512.png', 'maskable.png', 'index.html'],
 }

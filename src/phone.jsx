@@ -80,9 +80,7 @@ function Device({ state, open }) {
         <span className="hardwareName">{deviceName(conn, t)}</span>
       </span>
       <span className={connected ? 'linked' : ''}>
-        {showcase ? (
-          <span className="source demo"><FlaskConical size={14} />{t('模拟数据', 'Simulated')}</span>
-        ) : demo ? (
+        {showcase ? null : demo ? (
           <Source source="demo" />
         ) : connected ? (
           <>
@@ -382,15 +380,6 @@ function Training({ trainer, state, popup, tab, finish }) {
                 <Bluetooth />
                 {t('连接蓝牙', 'Connect BLE')}
               </button>
-              {!showcase && <button
-                className="secondary try"
-                data-test="demo"
-                disabled={blocked}
-                onClick={trainer.demo}
-              >
-                <FlaskConical />
-                {t('模拟体验', 'Try demo')}
-              </button>}
             </div>
           )
         ) : (
@@ -529,6 +518,13 @@ function DeviceDetails({ state, trainer, close }) {
             <Bluetooth />
             {t('连接蓝牙', 'Connect BLE')}
           </button>
+          {state.phase === 'idle' && conn.phase === 'off' && (
+            <button className="secondary fill" data-test="sample-session" disabled={!state.ready || state.working || state.noStorage}
+              onClick={() => { close(); trainer.demo(); }}>
+              <FlaskConical />
+              {t('使用模拟数据训练', 'Train with simulated data')}
+            </button>
+          )}
         </>
       )}
     </Dialog>
@@ -751,8 +747,8 @@ export function Phone() {
           {showcase ? <p>{t('点「连接蓝牙」播放模拟训练。报告只在本页保留，可在刷新前导出。','Connect BLE starts a simulation. Export your report before reloading this page.')}</p> : <>
           <p>
             {t(
-              '打开 R4，连接蓝牙并选择设备。确认收到数据后再开始记录。没有设备可选择「模拟体验」。',
-              'Power on R4 and select the device via Bluetooth. Start after data arrives, or use Try demo without hardware.',
+              '打开 R4，连接蓝牙并选择设备。确认收到数据后再开始记录。没有设备时，点击顶部设备栏选择「使用模拟数据训练」。',
+              'Power on R4 and select the device via Bluetooth. Start after data arrives, or open device details to train with simulated data.',
             )}
           </p>
           <p>

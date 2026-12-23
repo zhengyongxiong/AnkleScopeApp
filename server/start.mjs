@@ -80,7 +80,7 @@ export async function launch({
         return json(res, 200, store.handle(req, res, path, payload));
       }
       if (!['GET', 'HEAD'].includes(req.method)) throw new Failure(405, 'method');
-      const resource = ['/', '/therapist', '/therapist/', '/qr', '/qr/'].includes(path) ? '/index.html' : path;
+      const resource = ['/', '/orbit', '/orbit/', '/therapist', '/therapist/', '/qr', '/qr/'].includes(path) ? '/index.html' : path;
       if (!/^\/[a-z0-9][\w.-]*$/i.test(resource) || !types[extname(resource)])
         throw new Failure(404, 'missing');
       const file = resolve(dist, resource.slice(1));

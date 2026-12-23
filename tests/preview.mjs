@@ -1,3 +1,4 @@
+import { startSample } from './utils.mjs';
 import { setup, click, wait, layout, sel, QA } from './utils.mjs';
 const app = await setup();
 const { make, login, link, snap, code } = app;
@@ -13,7 +14,7 @@ try {
   const pin = await code(d);
   await link(p, pin, true);
   await snap(p, 'paired');
-  await click(p, 'demo');
+  await startSample(p);
   await p.waitForTimeout(4400);
   await snap(p, 'recording');
   await layout(p, 'during');

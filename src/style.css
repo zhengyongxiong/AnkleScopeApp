@@ -711,9 +711,6 @@ strong {
 .buttonRow .secondary {
   min-width: 31%;
 }
-.buttonRow .try {
-  min-width: 35%;
-}
 .buttonRow .secondary svg {
   width: 17px;
 }

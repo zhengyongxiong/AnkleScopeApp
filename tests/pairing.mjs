@@ -1,3 +1,4 @@
+import { startSample } from './utils.mjs';
 import { setup, click, layout, wait, sel, text, QA } from './utils.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -45,7 +46,7 @@ try {
   assert.match(await p.locator('dialog').innerText(), /Already paired/);
   await click(p, 'close');
   await click(p, 'train');
-  await click(p, 'demo');
+  await startSample(p);
   await p.waitForTimeout(730);
   await click(p, 'finish');
   await wait(d, 'desk-row');

@@ -8,9 +8,9 @@ const fail = (status, error) => Response.json({ error }, { status, headers });
 const configured = (env) =>
   typeof env.THERAPIST_KEY === 'string' && env.THERAPIST_KEY.trim().length >= 24;
 const local = (url) => ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
-const shell = new Set(['/', '/therapist', '/therapist/', '/qr', '/qr/']);
+const shell = new Set(['/', '/orbit', '/orbit/', '/therapist', '/therapist/', '/qr', '/qr/']);
 const assets = new Set([
-  '/index.html', '/app.webmanifest', '/app.js', '/app.css', '/sw.js',
+  '/index.html', '/app.webmanifest', '/orbit.js', '/orbit.css', '/sw.js',
   '/heel.bin', '/heel.webp', '/wearable.webp', '/icon192.png', '/icon512.png', '/maskable.png',
 ]);
 

@@ -1,3 +1,4 @@
+import { startSample } from './utils.mjs';
 // Capture the real, unmodified pages side by side. Data and server are ephemeral.
 import { setup, wait, click, sel, text, QA } from './utils.mjs';
 import { join } from 'node:path';
@@ -43,7 +44,7 @@ try {
   await hold(930);
   await click(p, 'train');
   await hold(850);
-  await click(p, 'demo');
+  await startSample(p);
   mark('demo');
   await d.locator('.availability.live').waitFor();
   await hold(4700);
@@ -88,7 +89,7 @@ try {
   await click(p, 'train');
   mark('second');
   await hold(650);
-  await click(p, 'demo');
+  await startSample(p);
   await hold(6400);
   await click(p, 'finish');
   await p.waitForTimeout(650);

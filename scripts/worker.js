@@ -1,7 +1,7 @@
 const version = 'as-r4-' + 'CACHE_KEY';
 const assets = ASSETS;
 self.addEventListener('install', (event) =>
-  event.waitUntil(caches.open(version).then((cache) => cache.addAll(assets))),
+  event.waitUntil(caches.open(version).then((cache) => cache.addAll(assets)).then(() => self.skipWaiting())),
 );
 self.addEventListener('activate', (event) =>
   event.waitUntil(
@@ -23,7 +23,7 @@ self.addEventListener('fetch', (e) => {
     url.pathname.startsWith('/api/')
   )
     return;
-  const key = ['/', '/therapist', '/therapist/', '/qr', '/qr/'].includes(url.pathname) ? '/index.html' : url.pathname;
+  const key = ['/', '/orbit', '/orbit/', '/therapist', '/therapist/', '/qr', '/qr/'].includes(url.pathname) ? '/index.html' : url.pathname;
   if (!assets.includes(key)) return;
   e.respondWith(caches.open(version).then(async (c) => (await c.match(key)) || fetch(e.request)));
 });

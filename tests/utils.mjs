@@ -7,6 +7,10 @@ import assert from 'node:assert/strict';
 export const QA = process.env.AS_QA || join(tmpdir(), 'AnkleScope-QA');
 export const sel = (k) => '[data-test="' + k + '"]';
 export const click = (page, key) => page.locator(sel(key)).first().click();
+export async function startSample(page) {
+  await click(page, 'device');
+  await click(page, 'sample-session');
+}
 export const text = (p, k) => p.locator(sel(k)).first().innerText();
 export const wait = (p, k) => p.locator(sel(k)).first().waitFor({ state: 'visible' });
 export async function setup(options = {}) {

@@ -6,9 +6,10 @@ process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 mkdirSync('dist', { recursive: true });
 cpSync('public', 'dist', { recursive: true });
 await build({
+  absWorkingDir: process.cwd(),
   bundle: true,
   entryPoints: ['src/index.jsx'],
-  outfile: 'dist/app.js',
+  outfile: 'dist/orbit.js',
   target: ['chrome100'],
   minify: true,
   define: { 'process.env.NODE_ENV': '"production"' },
@@ -16,7 +17,7 @@ await build({
   jsx: 'automatic',
   logLevel: 'info',
 });
-const files = [...readdirSync('public'), 'app.js', 'app.css'].sort().map((k) => '/' + k);
+const files = [...readdirSync('public'), 'orbit.js', 'orbit.css'].sort().map((k) => '/' + k);
 const script = readFileSync('scripts/worker.js', 'utf8');
 const hash = createHash('sha256').update(script);
 for (const x of files) hash.update(readFileSync('dist' + x));

@@ -1,3 +1,4 @@
+import { startSample } from './utils.mjs';
 // Run a disposable, local Wrangler instance. No account, public port or remote resources.
 import { chromium } from 'playwright';
 import { execFileSync, spawn } from 'node:child_process';
@@ -83,7 +84,7 @@ try {
   await client()('t/me',null,503);
   await stop();
   await start(key);
-  for (const route of ['/','/qr','/qr/','/therapist','/therapist/','/index.html','/app.js','/sw.js','/heel.bin']) {
+  for (const route of ['/','/qr','/qr/','/therapist','/therapist/','/index.html','/orbit.js','/sw.js','/heel.bin']) {
     const r = await fetch(root+route,{redirect:'manual'});
     assert.equal(r.status, 200, route);
     assert.equal(r.headers.get('x-frame-options'),'DENY');
@@ -141,7 +142,7 @@ try {
   await rendered.close();
   await desk.locator(sel('qr')).screenshot({path:join(dir,'entry.png')});
   const entry = scan(join(dir,'entry.png'));
-  assert.equal(entry,'http://localhost:'+port+'/');
+  assert.equal(entry,'http://localhost:'+port+'/orbit');
   assert.equal(scan(join(dir,'exported-qr.png')),entry);
   // Closed-loop test of the HTTPS hostname logic, with no public service or DNS.
   const publicPage = await browser.newPage({serviceWorkers:'block'});
@@ -154,7 +155,7 @@ try {
   });
   await publicPage.goto('https://r4.example.test/qr?user=ignore#pair=12345678');
   await publicPage.locator(sel('qr')).screenshot({path:join(dir,'public-qr.png')});
-  assert.equal(scan(join(dir,'public-qr.png')), 'https://r4.example.test/');
+  assert.equal(scan(join(dir,'public-qr.png')), 'https://r4.example.test/orbit');
   assert.doesNotMatch(await publicPage.locator('body').innerText(), /localhost|USB|12345678/);
   await publicPage.close();
   await phone.goto(entry);
@@ -172,7 +173,7 @@ try {
   await click(desk,'generate');
   await desk.locator(sel('qr')).screenshot({path:join(dir,'invitation.png')});
   const link=scan(join(dir,'invitation.png'));
-  assert(link.startsWith(entry+'?mode=device#pair='));
+  assert(link.startsWith(new URL(entry).origin+'/?mode=device#pair='));
   await phone.goto(link);
   await wait(phone,'consent');
   assert.equal(await phone.locator(sel('consent')).isChecked(),false);
@@ -181,7 +182,7 @@ try {
   await wait(phone,'unlink');
   await click(desk,'invite-done');
   await click(phone,'train');
-  await click(phone,'demo');
+  await startSample(phone);
   await desk.locator('.availability.live').waitFor();
   await desk.waitForFunction(()=>document.querySelector('[data-test=avg]')?.innerText.includes('0.92'),null,{timeout:12000});
   await click(phone,'finish');
