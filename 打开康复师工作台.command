@@ -14,4 +14,4 @@ if [[ -s "$file" ]]; then
 else
   print '请使用启动该服务时提供的 THERAPIST_KEY 登录。'
 fi
-if [[ "${AS_NO_OPEN:-0}" != "1" ]]; then /usr/bin/open "$url/therapist"; fi
+if [[ "${AS_NO_OPEN:-0}" != "1" ]]; then /usr/bin/open "$url/therapist?mode=clinic"; fi

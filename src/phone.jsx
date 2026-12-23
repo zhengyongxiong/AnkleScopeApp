@@ -292,7 +292,7 @@ function Account({ state, trainer, popup, install }) {
           {t('指标和数据说明', 'Measurements & data')}
           <ChevronRight />
         </button>
-        {!showcase && <a href="/therapist" target="_blank" rel="noopener">
+        {!showcase && <a href="/therapist?mode=clinic" target="_blank" rel="noopener">
           <Stethoscope />
           {t('康复师工作台', 'Therapist workspace')}
           <ChevronRight />

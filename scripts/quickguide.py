@@ -86,7 +86,7 @@ for lang in ['zh','en']:
     text(495,628,'http://localhost:8787/','e',9.2,ink,'center',135,'http://localhost:8787/')
     text(495,644,t('此码只打开训练端','Opens the app only'),r,9.1,muted,'center',125)
     line(430,667,130)
-    text(495,693,t('打开 Mac 工作台','Open Mac workspace'),b,10.4,red,'center',130,'http://127.0.0.1:8787/therapist')
+    text(495,693,t('打开 Mac 工作台','Open Mac workspace'),b,10.4,red,'center',130,'http://127.0.0.1:8787/therapist?mode=clinic')
     text(495,714,t('打开 Mac 训练端','Open Mac training app'),b,10.4,red,'center',130,'http://127.0.0.1:8787/')
     text(495,735,t('Chrome 转发说明','Chrome USB guide'),b,10.4,red,'center',130,'https://developer.chrome.com/docs/devtools/remote-debugging/local-server')
     line(34,785,W-68)

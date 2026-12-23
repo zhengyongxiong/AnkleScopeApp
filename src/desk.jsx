@@ -271,7 +271,7 @@ function Manage({ person, close, invite, updated }) {
     </Dialog>
   );
 }
-function PersonList({ people, pick, selected, create, watch }) {
+export function PersonList({ people, pick, selected, create, watch }) {
   const t = useT(),
     [query, set] = useState('');
   const shown = people.filter(
@@ -291,10 +291,10 @@ function PersonList({ people, pick, selected, create, watch }) {
           onChange={(e) => set(e.target.value)}
         />
       </label>
-      <button data-test="invite" className="primary fill" onClick={create}>
+      {create && <button data-test="invite" className="primary fill" onClick={create}>
         <Plus />
         {t('邀请训练者', 'Invite participant')}
-      </button>
+      </button>}
       <div className="roster">
         {shown.map((p) => (
           <button
@@ -304,7 +304,7 @@ function PersonList({ people, pick, selected, create, watch }) {
             data-test="person"
             onClick={() => pick(p.id)}
           >
-            <UserRound />
+            {p.initials ? <i className="portrait">{p.initials}</i> : <UserRound />}
             <span>
               <b>{p.alias}</b>
               <small>{p.id.slice(0, 8)}</small>
@@ -326,7 +326,7 @@ function PersonList({ people, pick, selected, create, watch }) {
     </aside>
   );
 }
-function SavedList({ records, open }) {
+export function SavedList({ records, open }) {
   const t = useT();
   return (
     <section className="sessions">

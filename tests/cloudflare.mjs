@@ -165,7 +165,7 @@ try {
   await click(phone,'lang');
   await layout(phone,'Mobile QR English');
   await phone.screenshot({path:join(shots,'qr-mobile.png')});
-  await desk.goto(root+'/therapist');
+  await desk.goto(root+'/therapist?mode=clinic');
   await desk.locator(sel('password')).fill(rotated);
   await click(desk,'login');
   await click(desk,'invite');

@@ -912,3 +912,67 @@ dialog .notice {
 @media print {
   .entryActions, .desktop:has(.entryQR) .lang { display: none; }
 }
+
+/* Public therapist simulation */
+.studioLabel {
+  font-size: 13px;
+  color: var(--muted);
+  margin-right: 8px;
+}
+.studio .portrait {
+  font: 650 14px Arial, sans-serif;
+  width: 38px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #eff1f4;
+  color: #454d5c;
+  display: grid;
+  place-items: center;
+}
+.studio .person[aria-pressed=true] .portrait {
+  background: var(--red);
+  color: white;
+}
+.studio .person:hover:not([aria-pressed=true]), .studio .sessions button:hover { background: var(--soft) }
+.transport { display: flex; gap: 12px; align-items: center }
+.transport .primary {
+  min-height: 39px;
+  min-width: 104px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+.transport button svg { width: 16px; height: 16px }
+.studioChart {
+  display: grid;
+  grid-template-columns: minmax(220px, 32%) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+.studioChart .gauge { margin: 0; padding: 0 20px 0 0; border-right: 1px solid var(--line) }
+.studioChart .dial { width: min(100%, 304px) }
+.studioChart .angle strong { font-size: 38px }
+.studioChart .axes { font-size: 13px; margin-top: 10px }
+.studioChart .axes b { font-size: 14px }
+.studioChart .trace { min-width: 0 }
+.studioChart .traceHead { flex-wrap: wrap }
+.studio .personData .comparison { margin: 0; padding-top: 14px }
+@media (max-width: 970px) {
+  .studioChart { gap: 12px; padding: 15px 12px }
+  .studioChart .gauge { padding-right: 12px }
+  .studioChart .axes > span { gap: 4px; width: 50% }
+  .studio .person { gap: 9px; padding-inline: 9px }
+}
+@media (max-width: 660px) {
+  .studioChart { grid-template-columns: minmax(0,1fr) }
+  .studioChart .gauge { padding: 0 0 12px; border-right: none; border-bottom: 1px solid var(--line) }
+  .studioChart .dial { width: min(74%, 260px) }
+  .studioChart .angle strong { font-size: 32px }
+  .studio .personHead { flex-wrap: wrap }
+  .studio .personHead .muted { font-size: 11px; word-spacing: -1px }
+  .studio .transport { gap: 6px }
+  .studio .transport button { font-size: 12px; min-width: 0; padding: 0 9px; min-height: 34px }
+  .studio .transport button svg { width: 14px }
+  .studio .studioLabel { font-size: 11px }
+  .studio .workspace { display: none }
+}

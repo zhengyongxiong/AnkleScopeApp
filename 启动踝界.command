@@ -24,7 +24,7 @@ if [[ -z "${AS_ORIGIN:-}" ]] && /usr/bin/curl --noproxy '*' --max-time 2 -sf "$u
 fi
 print '请保持此窗口开启。按 Control + C 停止服务。'
 print "训练端  $url"
-print "康复师  $url/therapist"
+print "康复师  $url/therapist?mode=clinic"
 if [[ "${AS_NO_OPEN:-0}" != "1" ]]; then
   (
     for attempt in {1..30}; do

@@ -126,6 +126,6 @@ export async function launch({
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   process.umask(0o077);
   const { origin, auth } = await launch();
-  console.log('AnkleScope R4  ' + origin + '   ' + origin + '/therapist');
+  console.log('AnkleScope R4  ' + origin + '   ' + origin + '/therapist?mode=clinic');
   if (!process.env.THERAPIST_KEY) console.log('康复师登录密钥仅保存在本机  ' + auth.file);
 }

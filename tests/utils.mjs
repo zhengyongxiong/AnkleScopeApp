@@ -55,7 +55,7 @@ export async function setup(options = {}) {
       pageErrors.push(e.message);
       console.error('page error', e.message);
     });
-    const path = desk ? '/therapist' : options.showcase ? '/' : '/?mode=device';
+    const path = desk ? '/therapist?mode=clinic' : options.showcase ? '/' : '/?mode=device';
     const r = await p.goto(backend.origin + path);
     assert.equal(r.status(), 200);
     assert.equal(p.url(), backend.origin + path);
