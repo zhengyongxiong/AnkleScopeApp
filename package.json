@@ -1,0 +1,31 @@
+{
+  "name": "anklescope-mobile",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.11.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node --experimental-sqlite server/start.mjs",
+    "test": "node --experimental-sqlite --test tests/*.test.mjs",
+    "e2e": "node --experimental-sqlite tests/e2e.mjs",
+    "test:gatt": "node --experimental-sqlite tests/gatt.mjs",
+    "test:browser": "npm run e2e && node --experimental-sqlite tests/resilience.mjs && npm run test:gatt && node --experimental-sqlite tests/pairing.mjs && node --experimental-sqlite tests/preview.mjs && node --experimental-sqlite tests/install.mjs",
+    "dev:cf": "npm run build && wrangler dev --local",
+    "check:cf": "npm run build && wrangler deploy --dry-run",
+    "test:cf": "npm run build && node tests/cloudflare.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "0.468.0",
+    "qrcode-generator": "1.4.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "1.60.0",
+    "wrangler": "4.177.0"
+  }
+}

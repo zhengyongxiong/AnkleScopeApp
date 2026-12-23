@@ -1,0 +1,10 @@
+{
+  "id":"/","start_url":"/","name":"AnkleScope R4","short_name":"AnkleScope",
+  "scope":"/","display":"standalone","background_color":"#ffffff","theme_color":"#ffffff",
+  "description":"R4 balance training • 设备训练记录与康复师同步",
+  "icons":[
+    {"src":"/icon192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"/icon512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"/maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}

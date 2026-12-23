@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "anklescopeapp",
+  "main": "server/worker.mjs",
+  "compatibility_date": "2026-07-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist",
+    "html_handling": "none",
+    "run_worker_first": true
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "WORKSPACE", "class_name": "TrainingWorkspace" }]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["TrainingWorkspace"] }
+  ],
+  "vars": { "AS_CLINIC": "AnkleScope Lab" },
+  "workers_dev": true,
+  "preview_urls": false
+}
