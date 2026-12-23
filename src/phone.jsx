@@ -25,7 +25,8 @@ import {
   LoaderCircle,
 } from 'lucide-react';
 import { Trainer } from './trainer.mjs';
-import { getSession } from './local.mjs';
+import { getSession } from './session-store.mjs';
+import { showcase } from './mode.mjs';
 import { Top, useT, Metrics, Source, Dialog, Notice, Segment, clock, fmt } from './common.jsx';
 import { Gauge, Trace } from './charts.jsx';
 import { Report, History, Guidance } from './report.jsx';
@@ -56,6 +57,10 @@ function Battery({ value }) {
     </span>
   );
 }
+function deviceName(conn, t) {
+  if (showcase || conn.source === 'demo') return 'Orbit R4-01';
+  return conn.name || t('R4 全向训练器', 'R4 Omni');
+}
 function Device({ state, open }) {
   const t = useT(),
     { conn, now } = state;
@@ -72,10 +77,12 @@ function Device({ state, open }) {
     <button className="device" onClick={open} data-test="device">
       <span>
         <Layers3 size={20} />
-        {t('R4 全向训练器', 'R4 Omni')}
+        <span className="hardwareName">{deviceName(conn, t)}</span>
       </span>
       <span className={connected ? 'linked' : ''}>
-        {demo ? (
+        {showcase ? (
+          <span className="source demo"><FlaskConical size={14} />{t('模拟数据', 'Simulated')}</span>
+        ) : demo ? (
           <Source source="demo" />
         ) : connected ? (
           <>
@@ -184,7 +191,7 @@ function Account({ state, trainer, popup, install }) {
   return (
     <section className="page account">
       <div className="sectionTitle">
-        <h1>{t('我的设备与同步', 'Device & sync')}</h1>
+        <h1>{showcase ? t('我的设备', 'My device') : t('我的设备与同步', 'Device & sync')}</h1>
       </div>
       <Device state={state} open={() => popup('device')} />
       <div className="fieldPair">
@@ -199,7 +206,13 @@ function Account({ state, trainer, popup, install }) {
           ]}
         />
       </div>
-      <section className="linkInfo">
+      {showcase ? (
+        <section className="linkInfo">
+          <h3>{t('模拟训练', 'Simulation')}</h3>
+          <p>{t('使用模拟数据演示训练过程，无需蓝牙或账号。最多保留本页最近 10 份报告，刷新后清空。', 'Uses simulated motion without Bluetooth or an account. The last 10 reports stay in this tab until you reload.')}</p>
+          {!locked && <a className="textBtn" href="/?mode=device">{t('切换至真实设备模式','Switch to device mode')}</a>}
+        </section>
+      ) : <section className="linkInfo">
         <div className="sectionTitle">
           <h3>
             <Stethoscope />
@@ -269,7 +282,7 @@ function Account({ state, trainer, popup, install }) {
             {t('结束本次训练后可更改绑定和侧别。', 'Finish training before changing pairing or side.')}
           </p>
         )}
-      </section>
+      </section>}
       <div className="menu">
         <button onClick={() => (install ? install.prompt() : popup('install'))}>
           <Download />
@@ -281,18 +294,18 @@ function Account({ state, trainer, popup, install }) {
           {t('指标和数据说明', 'Measurements & data')}
           <ChevronRight />
         </button>
-        <a href="/therapist" target="_blank" rel="noopener">
+        {!showcase && <a href="/therapist" target="_blank" rel="noopener">
           <Stethoscope />
           {t('康复师工作台', 'Therapist workspace')}
           <ChevronRight />
-        </a>
+        </a>}
       </div>
-      <p className="note">
+      {!showcase && <p className="note">
         {t(
           '本机记录保存在此浏览器中。请使用个人设备，清除网站数据前先导出报告。',
           'Local records are stored in this browser. Use a personal device. Export before clearing site data.',
         )}
-      </p>
+      </p>}
     </section>
   );
 }
@@ -364,12 +377,12 @@ function Training({ trainer, state, popup, tab, finish }) {
                 className="primary"
                 data-test="connect"
                 disabled={blocked}
-                onClick={trainer.connect}
+                onClick={showcase ? trainer.demo : trainer.connect}
               >
                 <Bluetooth />
                 {t('连接蓝牙', 'Connect BLE')}
               </button>
-              <button
+              {!showcase && <button
                 className="secondary try"
                 data-test="demo"
                 disabled={blocked}
@@ -377,7 +390,7 @@ function Training({ trainer, state, popup, tab, finish }) {
               >
                 <FlaskConical />
                 {t('模拟体验', 'Try demo')}
-              </button>
+              </button>}
             </div>
           )
         ) : (
@@ -396,7 +409,7 @@ function Training({ trainer, state, popup, tab, finish }) {
                 className="primary"
                 disabled={busy}
                 data-test="reconnect"
-                onClick={trainer.connect}
+                onClick={showcase ? trainer.demo : trainer.connect}
               >
                 <Bluetooth />
                 {busy ? t('正在连接', 'Connecting') : t('重新连接', 'Reconnect')}
@@ -437,19 +450,19 @@ function DeviceDetails({ state, trainer, close }) {
       <div className="equipment">
         <img src="/wearable.webp" alt="AnkleScope R4" />
         <div>
-          <b>{t('R4 全向训练器', 'R4 Omni')}</b>
+          <b>{deviceName(conn, t)}</b>
           <p>
-            {demo
+            {showcase ? t('模拟数据演示', 'Simulated data') : demo
               ? t('正在播放模拟数据', 'Simulated data')
               : on
-                ? conn.name || 'AnkleScope'
+                ? t('已连接', 'Connected')
                 : t('蓝牙未就绪', 'Bluetooth not ready')}
           </p>
-          <span>{demo ? t('仅体验', 'Demo only') : 'BLE · R4 v1'}</span>
+          <span>{showcase ? 'R4 · 25 Hz' : demo ? t('仅体验', 'Demo only') : 'BLE · R4 v1'}</span>
         </div>
       </div>
-      {!demo && <Notice code={capability() || conn.error} />}
-      {on ? (
+      {!showcase && !demo && <Notice code={capability() || conn.error} />}
+      {showcase ? <p>{t('点「连接蓝牙」即可演示双轴运动、触限与回中。此模式不连接硬件。','Tap Connect BLE to simulate tilt, contacts and return time. No hardware is connected.')}</p> : on ? (
         <>
           <dl className="kv">
             {[
@@ -527,7 +540,7 @@ export function Phone() {
   const [page, setPage] = useState('train'),
     [modal, popup] = useState(''),
     [item, setItem] = useState(null),
-    [filter, setFilter] = useState('ble');
+    [filter, setFilter] = useState(showcase ? 'demo' : 'ble');
   const [install, prompt] = useState(window.installEvent || null),
     [error, setError] = useState('');
   const [prefill, setPrefill] = useState('');
@@ -537,7 +550,7 @@ export function Phone() {
     setPrefill('');
   };
   useEffect(() => {
-    if (!state.ready) return;
+    if (showcase || !state.ready) return;
     const checkInvite = () => {
       const code = new URLSearchParams(location.hash.slice(1)).get('pair');
       if (!code) return;
@@ -735,6 +748,7 @@ export function Phone() {
       )}
       {modal === 'guide' && (
         <Dialog title={t('训练记录说明', 'Training guide')} close={close}>
+          {showcase ? <p>{t('点「连接蓝牙」播放模拟训练。报告只在本页保留，可在刷新前导出。','Connect BLE starts a simulation. Export your report before reloading this page.')}</p> : <>
           <p>
             {t(
               '打开 R4，连接蓝牙并选择设备。确认收到数据后再开始记录。没有设备可选择「模拟体验」。',
@@ -747,9 +761,10 @@ export function Phone() {
               'Pair in Profile to share new sessions. Keep the app in the foreground.',
             )}
           </p>
+          </>}
           <Guidance />
           <button className="secondary fill" onClick={() => tab('account')}>
-            {t('设备与同步', 'Device & sync')}
+            {showcase ? t('我的设备','My device') : t('设备与同步', 'Device & sync')}
             <ChevronRight />
           </button>
         </Dialog>

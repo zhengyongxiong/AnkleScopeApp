@@ -122,7 +122,7 @@ try {
   await click(p, 'demo');
   await wait(p, 'pause');
   const other = await p.context().newPage();
-  await other.goto(a.backend.origin);
+  await other.goto(a.backend.origin + "/?mode=device");
   await click(other, 'demo');
   await other.getByText(/另一个窗口/).waitFor();
   await other.close();

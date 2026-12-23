@@ -8,7 +8,8 @@ import {
   removeSession,
   api,
   markSaved,
-} from './local.mjs';
+} from './session-store.mjs';
+import { showcase } from './mode.mjs';
 import { ingest, metrics, newState, snapshot, MAX_ROWS } from '../shared/telemetry.mjs';
 
 const zero = () => ({ points: [], metric: metrics(newState()), now: null });
@@ -96,6 +97,7 @@ export class Trainer {
     this.patch({ records: values.filter((v) => v.id !== this.session?.id).map(shortRecord) });
   }
   recheck = async () => {
+    if (showcase) return;
     if (!online() && !onLoopback()) return this.patch({ online: false });
     if (this.checking || this.linkBusy) return;
     const old = this.epoch ?? 0;
@@ -163,6 +165,7 @@ export class Trainer {
     if (!this.session && conn.phase === 'off') this.patch(zero());
   };
   connect = () => {
+    if (showcase) return this.demo();
     this.notice('');
     return this.radio.connect();
   };
@@ -198,7 +201,7 @@ export class Trainer {
     const time = performance.now();
     if (
       this.lastView &&
-      time - this.lastView < 70 &&
+      time - this.lastView < (showcase ? 30 : 70) &&
       this.state.now &&
       !!(row[4] & 1) === this.state.now.contact
     )
@@ -213,7 +216,7 @@ export class Trainer {
     if (this.session || this.state.conn.phase !== 'on' || !this.state.ready || this.state.noStorage)
       return;
     if (this.acquiring) return;
-    if (!navigator.locks) return this.begin();
+    if (showcase || !navigator.locks) return this.begin();
     this.acquiring = true;
     navigator.locks
       .request('as-r4-recording', { ifAvailable: true }, (lock) => {
@@ -298,7 +301,7 @@ export class Trainer {
     this.screen(true);
   };
   async saveDraft() {
-    if (!this.session || this.calc.elapsed < 200) return;
+    if (showcase || !this.session || this.calc.elapsed < 200) return;
     const item = { ...this.session, draft: true, finished: Date.now(), metrics: metrics(this.calc) };
     try {
       const end = await putSession(item, this.savedRows);

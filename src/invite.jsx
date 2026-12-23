@@ -12,7 +12,10 @@ export function InviteQR({ code }) {
   const t = useT();
   const { size, path } = useMemo(() => {
     const u = endpoint();
-    if (code) u.hash = 'pair=' + code;
+    if (code) {
+      u.searchParams.set('mode', 'device');
+      u.hash = 'pair=' + code;
+    }
     const qr = qrcode(0, 'M');
     qr.addData(u.href);
     qr.make();
@@ -71,7 +74,7 @@ export function QRPage() {
       <main className="entryQR">
         <div>
           <h1>{t('扫码打开训练端', 'Scan to start training')}</h1>
-          <p>{t('想先看看效果？打开后点「模拟体验」。', 'Choose Try demo to explore without a device.')}</p>
+          <p>{t('点「连接蓝牙」即可观看模拟训练。', 'Tap Connect BLE to start simulated training.')}</p>
           <InviteQR />
           <a className="entryUrl" href="/">{endpoint().href}</a>
           <div className="entryActions">

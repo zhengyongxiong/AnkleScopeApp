@@ -1435,3 +1435,18 @@ dialog.large {
   letter-spacing: 0;
   color: #353a43;
 }
+
+.device > span:first-child { min-width: 0; }
+.device > span:first-child .hardwareName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.device > span:nth-child(2) { flex-shrink: 0; }
+@media screen and (max-height: 810px) {
+  .phone .reportNav { margin-bottom: 4px; }
+  .phone .report .trace { margin: 11px 0 9px; }
+  .phone .report .stats { padding-block: 12px; row-gap: 11px; }
+  .phone .reportBtns { margin-top: 11px; }
+  .phone .report .sub { margin-bottom: 8px; }
+}

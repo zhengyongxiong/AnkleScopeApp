@@ -88,7 +88,7 @@ function Login({ login, clinic, initial }) {
               : t('请使用站点管理员配置的工作台密钥。请勿发给训练者。',
                   'Use the workspace key set by the site owner. Never share it with participants.')}
           </p>
-          <a className="textBtn" href="/">
+          <a className="textBtn" href="/?mode=device">
             <Smartphone />
             {t('打开训练端', 'Open training app')}
           </a>
@@ -718,7 +718,7 @@ export function Desk() {
         >
           {t('实时监测', 'Live monitor')} <span>{people.filter((x) => x.live).length}</span>
         </button>
-        <a href="/" target="_blank" rel="noopener">
+        <a href="/?mode=device" target="_blank" rel="noopener">
           <Smartphone size={17} />
           {t('打开训练端', 'Training app')}
         </a>

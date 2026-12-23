@@ -17,6 +17,7 @@ import {
   Notice,
 } from './common.jsx';
 import { Trace, Trend } from './charts.jsx';
+import { showcase } from './mode.mjs';
 import { analyze } from '../shared/telemetry.mjs';
 
 function download(name, rows) {
@@ -264,7 +265,7 @@ export function Report({ item, binding, close, remove, rescue, desk = false, ali
       </div>
       <p className="sub">
         {alias && <b>{alias} · </b>}
-        {t.date(item.started, true)} · {t.side(item.side)} · R4
+        {t.date(item.started, true)} · {t.side(item.side)} · {showcase ? 'Orbit R4-01' : 'R4'}
       </p>
       {item.source === 'demo' && (
         <p className="demoInfo">
@@ -355,14 +356,14 @@ export function History({ state, source, change, open, train }) {
           <Download size={15} /> CSV
         </button>
       </div>
-      <SourceSwitch
+      {!showcase && <SourceSwitch
         source={source}
         change={change}
         counts={{
           ble: state.records.filter((x) => x.source === 'ble').length,
           demo: state.records.filter((x) => x.source === 'demo').length,
         }}
-      />
+      />}
       <div className="sideFilter">
         {['all', 'R', 'L'].map((s) => (
           <button key={s} aria-pressed={s === side} onClick={() => setSide(s)}>

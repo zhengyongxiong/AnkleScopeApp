@@ -158,7 +158,7 @@ try {
   assert.doesNotMatch(await publicPage.locator('body').innerText(), /localhost|USB|12345678/);
   await publicPage.close();
   await phone.goto(entry);
-  await wait(phone,'demo');
+  await wait(phone,'connect');
   assert.equal(await phone.locator(sel('consent')).count(),0);
   await phone.goto(root+'/qr');
   await click(phone,'lang');
@@ -172,7 +172,7 @@ try {
   await click(desk,'generate');
   await desk.locator(sel('qr')).screenshot({path:join(dir,'invitation.png')});
   const link=scan(join(dir,'invitation.png'));
-  assert(link.startsWith(entry+'#pair='));
+  assert(link.startsWith(entry+'?mode=device#pair='));
   await phone.goto(link);
   await wait(phone,'consent');
   assert.equal(await phone.locator(sel('consent')).isChecked(),false);

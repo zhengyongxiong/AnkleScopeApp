@@ -12,7 +12,8 @@
     "test": "node --experimental-sqlite --test tests/*.test.mjs",
     "e2e": "node --experimental-sqlite tests/e2e.mjs",
     "test:gatt": "node --experimental-sqlite tests/gatt.mjs",
-    "test:browser": "npm run e2e && node --experimental-sqlite tests/resilience.mjs && npm run test:gatt && node --experimental-sqlite tests/pairing.mjs && node --experimental-sqlite tests/preview.mjs && node --experimental-sqlite tests/install.mjs",
+    "test:showcase": "node --experimental-sqlite tests/showcase.mjs",
+    "test:browser": "npm run test:showcase && npm run e2e && node --experimental-sqlite tests/resilience.mjs && npm run test:gatt && node --experimental-sqlite tests/pairing.mjs && node --experimental-sqlite tests/preview.mjs && node --experimental-sqlite tests/install.mjs",
     "dev:cf": "npm run build && wrangler dev --local",
     "check:cf": "npm run build && wrangler deploy --dry-run",
     "test:cf": "npm run build && node tests/cloudflare.mjs"

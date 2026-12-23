@@ -25,7 +25,7 @@ try {
   const u = new URL(url);
   assert.equal(u.hostname, 'localhost');
   assert.equal(u.hash, '#pair=' + code);
-  assert.equal(u.search, '');
+  assert.equal(u.search, '?mode=device');
   const p = await make(375, 740);
   await p.goto(url);
   await wait(p, 'consent');
