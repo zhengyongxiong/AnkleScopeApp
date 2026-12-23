@@ -1,4 +1,5 @@
 // One clinic, one SQLite-backed Durable Object. The browser and the API stay on one origin.
+export { StudioRelay } from './relay.mjs';
 import { DurableObject } from 'cloudflare:workers';
 import { hash } from './auth.mjs';
 import { workspace, SCHEMA, Failure } from './workspace.mjs';
@@ -8,9 +9,9 @@ const fail = (status, error) => Response.json({ error }, { status, headers });
 const configured = (env) =>
   typeof env.THERAPIST_KEY === 'string' && env.THERAPIST_KEY.trim().length >= 24;
 const local = (url) => ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
-const shell = new Set(['/', '/orbit', '/orbit/', '/therapist', '/therapist/', '/qr', '/qr/']);
+const shell = new Set(['/', '/orbit', '/orbit/', '/orbit/link', '/therapist/link', '/therapist', '/therapist/', '/qr', '/qr/']);
 const assets = new Set([
-  '/index.html', '/app.webmanifest', '/orbit.js', '/orbit.css', '/sw.js',
+  '/index.html', '/app.webmanifest', '/orbit-sync.js', '/orbit-sync.css', '/sw.js',
   '/heel.bin', '/heel.webp', '/wearable.webp', '/icon192.png', '/icon512.png', '/maskable.png',
 ]);
 
@@ -89,6 +90,14 @@ export default {
       if (request.method !== 'GET' && request.method !== 'HEAD') return fail(403, 'origin');
       url.protocol = 'https:';
       return Response.redirect(url.href, 308);
+    }
+    if (url.pathname === '/studio-sync') {
+      if (request.method !== 'GET' || request.headers.get('Upgrade')?.toLowerCase() !== 'websocket' ||
+          request.headers.get('Origin') !== url.origin) return fail(403, 'origin');
+      const room = url.searchParams.get('room'), role = url.searchParams.get('role');
+      if (!/^[a-f0-9]{32}$/.test(room || '') || !['desk', 'phone'].includes(role)) return fail(400, 'room');
+      const relay = env.STUDIO.get(env.STUDIO.idFromName(room));
+      return relay.fetch(new Request(url, { headers: { Upgrade: 'websocket' } }));
     }
     if (url.pathname.startsWith('/api/')) {
       const origin = request.headers.get('Origin');

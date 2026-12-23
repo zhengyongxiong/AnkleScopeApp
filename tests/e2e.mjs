@@ -35,8 +35,8 @@ async function appCheck(p) {
   );
   for (const file of [
     '/index.html',
-    '/orbit.js',
-    '/orbit.css',
+    '/orbit-sync.js',
+    '/orbit-sync.css',
     '/heel.bin',
     '/icon192.png',
     '/maskable.png',

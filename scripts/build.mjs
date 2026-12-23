@@ -9,7 +9,7 @@ await build({
   absWorkingDir: process.cwd(),
   bundle: true,
   entryPoints: ['src/index.jsx'],
-  outfile: 'dist/orbit.js',
+  outfile: 'dist/orbit-sync.js',
   target: ['chrome100'],
   minify: true,
   define: { 'process.env.NODE_ENV': '"production"' },
@@ -17,7 +17,7 @@ await build({
   jsx: 'automatic',
   logLevel: 'info',
 });
-const files = [...readdirSync('public'), 'orbit.js', 'orbit.css'].sort().map((k) => '/' + k);
+const files = [...readdirSync('public'), 'orbit-sync.js', 'orbit-sync.css'].sort().map((k) => '/' + k);
 const script = readFileSync('scripts/worker.js', 'utf8');
 const hash = createHash('sha256').update(script);
 for (const x of files) hash.update(readFileSync('dist' + x));

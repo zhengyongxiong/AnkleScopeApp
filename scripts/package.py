@@ -14,8 +14,8 @@ folders = {
     'docs': ['BLE.md', 'Verification.md', 'THIRD_PARTY_LICENSES.txt'],
     'firmware': ['main.py', 'r4.py'],
     'shared': ['telemetry.mjs'],
-    'server': ['auth.mjs', 'identity.mjs', 'store.mjs', 'start.mjs', 'http.mjs', 'workspace.mjs', 'worker.mjs'],
-    'dist': ['orbit.js', 'orbit.css', 'sw.js'],
+    'server': ['auth.mjs', 'identity.mjs', 'store.mjs', 'start.mjs', 'http.mjs', 'workspace.mjs', 'worker.mjs', 'relay.mjs'],
+    'dist': ['orbit-sync.js', 'orbit-sync.css', 'sw.js'],
     'public': ['heel.webp', 'wearable.webp', 'heel.bin', 'app.webmanifest', 'icon192.png',
                'icon512.png', 'maskable.png', 'index.html'],
 }

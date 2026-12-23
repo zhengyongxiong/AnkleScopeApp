@@ -914,11 +914,6 @@ dialog .notice {
 }
 
 /* Public therapist simulation */
-.studioLabel {
-  font-size: 13px;
-  color: var(--muted);
-  margin-right: 8px;
-}
 .studio .portrait {
   font: 650 14px Arial, sans-serif;
   width: 38px;
@@ -973,6 +968,15 @@ dialog .notice {
   .studio .transport { gap: 6px }
   .studio .transport button { font-size: 12px; min-width: 0; padding: 0 9px; min-height: 34px }
   .studio .transport button svg { width: 14px }
-  .studio .studioLabel { font-size: 11px }
+
   .studio .workspace { display: none }
+}
+.tabs .pairStudio { margin-left: auto; font-size: 14px; color: #424957 }
+.studioConnect { display: grid; justify-items: center; text-align: center; gap: 16px; margin-top: 18px }
+.studioConnect p { font-size: 14px; line-height: 1.6; color: var(--muted) }
+.studioConnect a { color: var(--red); font-weight: 600; font-size: 14px }
+.studioConnect svg { width: min(100%, 300px, 44vh) }
+@media (max-width: 480px) {
+  .tabs .pairStudio { font-size: 12px; gap: 3px }
+  .tabs .pairStudio svg { display: none }
 }

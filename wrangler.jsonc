@@ -11,10 +11,12 @@
     "run_worker_first": true
   },
   "durable_objects": {
-    "bindings": [{ "name": "WORKSPACE", "class_name": "TrainingWorkspace" }]
+    "bindings": [{ "name": "WORKSPACE", "class_name": "TrainingWorkspace" },
+                 { "name": "STUDIO", "class_name": "StudioRelay" }]
   },
   "migrations": [
-    { "tag": "v1", "new_sqlite_classes": ["TrainingWorkspace"] }
+    { "tag": "v1", "new_sqlite_classes": ["TrainingWorkspace"] },
+    { "tag": "v2", "new_sqlite_classes": ["StudioRelay"] }
   ],
   "vars": { "AS_CLINIC": "AnkleScope Lab" },
   "workers_dev": true,

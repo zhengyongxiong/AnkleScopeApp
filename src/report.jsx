@@ -229,7 +229,7 @@ export function Guidance() {
     </div>
   );
 }
-export function Report({ item, binding, close, remove, rescue, desk = false, alias }) {
+export function Report({ item, binding, close, remove, rescue, desk = false, alias, studio = false }) {
   const t = useT(),
     [confirm, setConfirm] = useState(false),
     [issue, setIssue] = useState('');
@@ -261,11 +261,11 @@ export function Report({ item, binding, close, remove, rescue, desk = false, ali
       </div>
       <div className="reportTitle">
         <h2>{t('训练报告', 'Session report')}</h2>
-        <Source source={item.source} />
+        {!studio && <Source source={item.source} />}
       </div>
       <p className="sub">
         {alias && <b>{alias} · </b>}
-        {t.date(item.started, true)} · {t.side(item.side)} · {showcase ? 'Orbit R4-01' : 'R4'}
+        {t.date(item.started, true)} · {t.side(item.side)} · {showcase || studio ? 'Orbit R4-01' : 'R4'}
       </p>
       {item.source === 'demo' && (
         <p className="demoInfo">

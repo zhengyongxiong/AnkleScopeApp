@@ -23,7 +23,7 @@ self.addEventListener('fetch', (e) => {
     url.pathname.startsWith('/api/')
   )
     return;
-  const key = ['/', '/orbit', '/orbit/', '/therapist', '/therapist/', '/qr', '/qr/'].includes(url.pathname) ? '/index.html' : url.pathname;
+  const key = ['/', '/orbit', '/orbit/', '/orbit/link', '/therapist/link', '/therapist', '/therapist/', '/qr', '/qr/'].includes(url.pathname) ? '/index.html' : url.pathname;
   if (!assets.includes(key)) return;
   e.respondWith(caches.open(version).then(async (c) => (await c.match(key)) || fetch(e.request)));
 });

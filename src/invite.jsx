@@ -8,7 +8,7 @@ function endpoint(invite = false) {
   if (u.protocol === 'http:' && ['127.0.0.1', '[::1]'].includes(u.hostname)) u.hostname = 'localhost';
   return u;
 }
-export function InviteQR({ code }) {
+export function InviteQR({ code, link }) {
   const t = useT();
   const { size, path } = useMemo(() => {
     const u = endpoint(!!code);
@@ -17,7 +17,7 @@ export function InviteQR({ code }) {
       u.hash = 'pair=' + code;
     }
     const qr = qrcode(0, 'M');
-    qr.addData(u.href);
+    qr.addData(link || u.href);
     qr.make();
     const n = qr.getModuleCount(),
       d = [];
@@ -25,7 +25,7 @@ export function InviteQR({ code }) {
       for (let x = 0; x < n; x++)
         if (qr.isDark(y, x)) d.push('M' + (x + 4) + ' ' + (y + 4) + 'h1v1h-1z');
     return { path: d.join(''), size: n + 8 };
-  }, [code]);
+  }, [code, link]);
   return (
     <div className="pairQR">
       <svg
@@ -42,7 +42,7 @@ export function InviteQR({ code }) {
         <path fill="#10131a" d={path} />
       </svg>
       <small>
-        {endpoint().hostname === 'localhost'
+        {!link && endpoint().hostname === 'localhost'
           ? t(
               '本机版扫码前，需先完成安卓 USB 端口转发。',
               'Local mode requires USB port forwarding on Android before scanning.',

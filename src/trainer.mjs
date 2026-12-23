@@ -9,7 +9,8 @@ import {
   api,
   markSaved,
 } from './session-store.mjs';
-import { showcase } from './mode.mjs';
+import { phoneRelay } from './relay.mjs';
+import { showcase, studioRoom } from './mode.mjs';
 import { ingest, metrics, newState, snapshot, MAX_ROWS } from '../shared/telemetry.mjs';
 
 const zero = () => ({ points: [], metric: metrics(newState()), now: null });
@@ -45,6 +46,7 @@ export class Trainer {
     };
     this.listeners = new Set();
     this.radio = new Radio(this.connection, this.frame);
+    if (studioRoom) this.relay = phoneRelay(this, studioRoom);
     this.init();
   }
   subscribe = (fn) => {
@@ -192,6 +194,7 @@ export class Trainer {
       if (!point) return;
       this.session.rows.push(row);
       this.graph.push(point);
+      this.relay?.publish();
       if (this.graph.length > 305) this.graph.shift();
       if (this.session.rows.length >= MAX_ROWS || this.calc.elapsed >= 1800000) {
         this.pause('max');
@@ -261,6 +264,7 @@ export class Trainer {
       owner: this.session.owner,
       full: false,
     });
+    this.relay?.publish();
     this.screen(true);
   };
   async screen(on) {
@@ -286,6 +290,7 @@ export class Trainer {
       metric: metrics(this.calc),
       points: this.graph.slice(),
     });
+    this.relay?.publish();
     this.radio.demoPaused = true;
     this.screen(false);
     this.saveDraft();
@@ -298,6 +303,7 @@ export class Trainer {
     this.first = true;
     this.radio.demoPaused = false;
     this.patch({ phase: 'run', notice: '' });
+    this.relay?.publish();
     this.screen(true);
   };
   async saveDraft() {
@@ -345,6 +351,7 @@ export class Trainer {
     try {
       if (discard) await removeSession(s.id);
       else await putSession(s, this.savedRows);
+      this.relay?.finish(s, discard);
       this.session = null;
       this.calc = null;
       this.graph = [];

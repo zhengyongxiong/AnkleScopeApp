@@ -1,3 +1,4 @@
+import { testLinked } from './linked.mjs';
 import { startSample } from './utils.mjs';
 // Run a disposable, local Wrangler instance. No account, public port or remote resources.
 import { chromium } from 'playwright';
@@ -82,9 +83,10 @@ const scan = (image) => execFileSync('python3', [
 try {
   await start('');
   await client()('t/me',null,503);
+  await testLinked(root);
   await stop();
   await start(key);
-  for (const route of ['/','/qr','/qr/','/therapist','/therapist/','/index.html','/orbit.js','/sw.js','/heel.bin']) {
+  for (const route of ['/','/qr','/qr/','/therapist','/therapist/','/index.html','/orbit-sync.js','/sw.js','/heel.bin']) {
     const r = await fetch(root+route,{redirect:'manual'});
     assert.equal(r.status, 200, route);
     assert.equal(r.headers.get('x-frame-options'),'DENY');

@@ -26,7 +26,7 @@ import {
 } from 'lucide-react';
 import { Trainer } from './trainer.mjs';
 import { getSession } from './session-store.mjs';
-import { showcase } from './mode.mjs';
+import { showcase, studioRoom } from './mode.mjs';
 import { Top, useT, Metrics, Source, Dialog, Notice, Segment, clock, fmt } from './common.jsx';
 import { Gauge, Trace } from './charts.jsx';
 import { Report, History, Guidance } from './report.jsx';
@@ -207,6 +207,7 @@ function Account({ state, trainer, popup, install }) {
       {showcase ? (
         <section className="linkInfo">
           <h3>{t('模拟训练', 'Simulation')}</h3>
+          {studioRoom && <p>{t('本页与扫码的工作台联动。关闭页面即可断开。', 'Linked to the scanned workspace. Close this page to disconnect.')}</p>}
           <p>{t('使用模拟数据演示训练过程，无需蓝牙或账号。最多保留本页最近 10 份报告，刷新后清空。', 'Uses simulated motion without Bluetooth or an account. The last 10 reports stay in this tab until you reload.')}</p>
           {!locked && <a className="textBtn" href="/?mode=device">{t('切换至真实设备模式','Switch to device mode')}</a>}
         </section>
@@ -340,14 +341,17 @@ function Training({ trainer, state, popup, tab, finish }) {
             </span>
           )}
           <button onClick={() => tab('account')} data-test="sync-state">
-            {linked ? state.online ? <Cloud /> : <CloudOff /> : <Smartphone />}
-            {linked
+            {studioRoom ? (
+              state.relay === 'ready' ? <><Cloud />{running ? t('同步中', 'Sharing') : t('已联动', 'Linked')}</>
+                : <><CloudOff />{state.relay === 'ended' ? t('请重新扫码', 'Scan again') : t('等待电脑', 'Waiting')}</>
+            ) : linked ? state.online ? <Cloud /> : <CloudOff /> : <Smartphone />}
+            {!studioRoom && (linked
               ? state.online
                 ? running
                   ? t('共享中', 'Sharing')
                   : t('已绑定', 'Paired')
                 : t('离线保存', 'Offline')
-              : t('仅本机', 'Local only')}
+              : t('仅本机', 'Local only'))}
           </button>
         </div>
         <Notice code={state.notice} close={() => trainer.notice('')} />
@@ -373,12 +377,12 @@ function Training({ trainer, state, popup, tab, finish }) {
             <div className="buttonRow">
               <button
                 className="primary"
-                data-test="connect"
-                disabled={blocked}
+                data-test={studioRoom ? 'start' : 'connect'}
+                disabled={blocked || (studioRoom && state.relay !== 'ready')}
                 onClick={showcase ? trainer.demo : trainer.connect}
               >
-                <Bluetooth />
-                {t('连接蓝牙', 'Connect BLE')}
+                {studioRoom ? <><Play fill="currentColor" />{t('开始训练', 'Start training')}</>
+                  : <><Bluetooth />{t('连接蓝牙', 'Connect BLE')}</>}
               </button>
             </div>
           )
@@ -451,7 +455,7 @@ function DeviceDetails({ state, trainer, close }) {
         </div>
       </div>
       {!showcase && !demo && <Notice code={capability() || conn.error} />}
-      {showcase ? <p>{t('点「连接蓝牙」即可演示双轴运动、触限与回中。此模式不连接硬件。','Tap Connect BLE to simulate tilt, contacts and return time. No hardware is connected.')}</p> : on ? (
+      {studioRoom ? <p>{t('点「开始训练」后，电脑会同步显示模拟训练。无需连接硬件。', 'Start training to share simulated motion with the desktop. No hardware required.')}</p> : showcase ? <p>{t('点「连接蓝牙」即可演示双轴运动、触限与回中。此模式不连接硬件。','Tap Connect BLE to simulate tilt, contacts and return time. No hardware is connected.')}</p> : on ? (
         <>
           <dl className="kv">
             {[
@@ -744,7 +748,7 @@ export function Phone() {
       )}
       {modal === 'guide' && (
         <Dialog title={t('训练记录说明', 'Training guide')} close={close}>
-          {showcase ? <p>{t('点「连接蓝牙」播放模拟训练。报告只在本页保留，可在刷新前导出。','Connect BLE starts a simulation. Export your report before reloading this page.')}</p> : <>
+          {studioRoom ? <p>{t('点「开始训练」后，电脑会同步显示模拟训练。无需连接硬件。', 'Start training to share simulated motion with the desktop. No hardware required.')}</p> : showcase ? <p>{t('点「连接蓝牙」播放模拟训练。报告只在本页保留，可在刷新前导出。','Connect BLE starts a simulation. Export your report before reloading this page.')}</p> : <>
           <p>
             {t(
               '打开 R4，连接蓝牙并选择设备。确认收到数据后再开始记录。没有设备时，点击顶部设备栏选择「使用模拟数据训练」。',
